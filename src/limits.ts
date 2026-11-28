@@ -156,6 +156,8 @@ export const MP4_VIDEO_BYTES = [
   [0x66, 0x74, 0x79, 0x70, 0x4d, 0x53, 0x4e, 0x56], // mp4 file_2
   [0x66, 0x74, 0x79, 0x70, 0x33, 0x67, 0x70, 0x35]  // mp4 file_1
 ];
+export const MP4_VIDEO_HEADER_SIZE = MP4_VIDEO_BYTES[0].length;
+export const MP4_VIDEO_HEADER_BUFFER_SIZE = MP4_VIDEO_HEADER_SIZE + MP4_VIDEO_OFFSET_BYTES;
 
 // Used for human readable display
 export const BSKY_GIF_MIME_TYPES: string[] = ["image/gif"];
