@@ -13,6 +13,7 @@ import {
   MAX_IMAGE_WIDTH,
   MB_TO_BYTES,
   MP4_VIDEO_BYTES,
+  MP4_VIDEO_OFFSET_BYTES,
 } from "../limits";
 import type { AllContext, EmbedData, R2BucketObject, UserIdType } from "../types";
 import { addFileListing, deleteFileListings, isMediaOwnedByUser } from "./db/file";
@@ -259,16 +260,24 @@ const uploadImageToR2 = async (c: AllContext, file: File, userId: string) => {
 
 const checkVideoBytes = async (stream: ReadableStream<Uint8Array>): Promise<boolean> => {
   let totalLength = 0;
+  const HEADER_SIZE = MP4_VIDEO_BYTES[0].length;
+  const MAX_BUFFER_SIZE = HEADER_SIZE + MP4_VIDEO_OFFSET_BYTES;
   const holdingArrays: Uint8Array[] = [];
   // pull some chunks
   for await (const chunk of stream.values({ preventCancel: true })) {
     totalLength += chunk.length;
     holdingArrays.push(chunk);
     // we'll probably get this on the first chunk tbh.
-    if (totalLength >= 12) {
+    if (totalLength >= MAX_BUFFER_SIZE) {
       break;
     }
   }
+
+  // prevent too small of buffers
+  if (totalLength < MAX_BUFFER_SIZE) {
+    return false;
+  }
+
   // now that we have all the chunks we need, dump into a single array
   const buffer = new Uint8Array(totalLength);
   for (let i = 0; i < holdingArrays.length; ++i) {
@@ -282,11 +291,11 @@ const checkVideoBytes = async (stream: ReadableStream<Uint8Array>): Promise<bool
   // now check to see if this is an mp4
   for (const file_header_bytes of MP4_VIDEO_BYTES) {
     for (let i = 0; i < file_header_bytes.length; ++i) {
-      if (buffer[4 + i] !== file_header_bytes[i]) {
+      if (buffer[MP4_VIDEO_OFFSET_BYTES + i] !== file_header_bytes[i]) {
         break;
       }
       // if we are on the last byte, we can say that we matched
-      if (i == 7) {
+      if (i == HEADER_SIZE - 1) {
         console.debug(`matched with ${file_header_bytes[i]}`);
         return true;
       }

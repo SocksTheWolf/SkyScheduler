@@ -147,6 +147,7 @@ export const BSKY_VIDEO_MIME_TYPES: string[] = ["video/mp4"];
 export const BSKY_VIDEO_FILE_EXTS: string[] = ["mp4"];
 
 // these are all offset by 4 bytes
+export const MP4_VIDEO_OFFSET_BYTES: number = 4;
 export const MP4_VIDEO_BYTES = [
   [0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d], // ISO Base Media file (MPEG-4) v1
   [0x66, 0x74, 0x79, 0x70, 0x6d, 0x70, 0x34, 0x32], // mp42
