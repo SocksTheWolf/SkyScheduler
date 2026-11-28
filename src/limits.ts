@@ -146,6 +146,16 @@ export const BSKY_VIDEO_MIME_TYPES: string[] = ["video/mp4"];
 
 export const BSKY_VIDEO_FILE_EXTS: string[] = ["mp4"];
 
+// these are all offset by 4 bytes
+export const MP4_VIDEO_BYTES = [
+  [0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d], // ISO Base Media file (MPEG-4) v1
+  [0x66, 0x74, 0x79, 0x70, 0x6d, 0x70, 0x34, 0x32], // mp42
+  // (idk what these are but show up on filesigs for mp4, so...)
+  // https://www.garykessler.net/library/file_sigs_GCK_latest.html
+  [0x66, 0x74, 0x79, 0x70, 0x4d, 0x53, 0x4e, 0x56], // mp4 file_2
+  [0x66, 0x74, 0x79, 0x70, 0x33, 0x67, 0x70, 0x35]  // mp4 file_1
+];
+
 // Used for human readable display
 export const BSKY_GIF_MIME_TYPES: string[] = ["image/gif"];
 

@@ -39,6 +39,7 @@ export const FileUploadFailSchema = z.object({
 export const FileUploadSuccessSchema = z.object({
   success: z.literal(true),
   fileSize: z.number().min(1).describe("the size of the uploaded file"),
+  fileFormat: z.string().optional(),
   qualityLevel: z.number().min(1).max(100)
     .describe("the quality level of the processed file (if compressed/resized)"),
   data: z.string().describe("internal file guid name"),

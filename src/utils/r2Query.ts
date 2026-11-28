@@ -12,6 +12,7 @@ import {
   GIF_UPLOAD_ALLOWED,
   MAX_IMAGE_WIDTH,
   MB_TO_BYTES,
+  MP4_VIDEO_BYTES,
 } from "../limits";
 import type { AllContext, EmbedData, R2BucketObject, UserIdType } from "../types";
 import { addFileListing, deleteFileListings, isMediaOwnedByUser } from "./db/file";
@@ -101,6 +102,7 @@ const rawUploadToR2 = async (c: AllContext, buffer: ArrayBuffer | ReadableStream
       success: true,
       data: R2UploadRes.key,
       originalName: metaData.name,
+      fileFormat: R2UploadRes.httpMetadata?.contentType,
       fileSize: metaData.size,
       qualityLevel: metaData.qualityLevel,
     };
@@ -255,9 +257,58 @@ const uploadImageToR2 = async (c: AllContext, file: File, userId: string) => {
   return rawUploadToR2(c, fileToProcess, fileMetaData);
 };
 
+const checkVideoBytes = async (stream: ReadableStream<Uint8Array>): Promise<boolean> => {
+  let totalLength = 0;
+  const holdingArrays: Uint8Array[] = [];
+  // pull some chunks
+  for await (const chunk of stream.values({ preventCancel: true })) {
+    totalLength += chunk.length;
+    holdingArrays.push(chunk);
+    // we'll probably get this on the first chunk tbh.
+    if (totalLength >= 12) {
+      break;
+    }
+  }
+  // now that we have all the chunks we need, dump into a single array
+  const buffer = new Uint8Array(totalLength);
+  for (let i = 0; i < holdingArrays.length; ++i) {
+    if (i == 0) {
+      buffer.set(holdingArrays[0]);
+      continue;
+    }
+    buffer.set(holdingArrays[i], holdingArrays[i-1].length);
+  }
+
+  // now check to see if this is an mp4
+  for (const file_header_bytes of MP4_VIDEO_BYTES) {
+    for (let i = 0; i < file_header_bytes.length; ++i) {
+      if (buffer[4 + i] !== file_header_bytes[i]) {
+        break;
+      }
+      // if we are on the last byte, we can say that we matched
+      if (i == 7) {
+        console.debug(`matched with ${file_header_bytes[i]}`);
+        return true;
+      }
+    }
+  }
+  return false;
+};
+
 const uploadVideoToR2 = async (c: AllContext, file: File, userId: string) => {
   const fileMetaData: FileMetaData = { name: file.name, size: file.size, type: file.type, user: userId };
-  return rawUploadToR2(c, file.stream(), fileMetaData);
+  const teeStream: ReadableStream<Uint8Array>[] = file.stream().tee();
+  // Check to see this isn't a quicktime file in disguise
+  if (!(await checkVideoBytes(teeStream[0]))) {
+    try {
+      await teeStream[0].cancel();
+      await teeStream[1].cancel();
+    } catch (_ex) {
+      // nothing, I don't really care about what happens else here, we're exiting.
+    }
+    return { success: false, error: "detected non-h.264 mp4 video format" };
+  }
+  return rawUploadToR2(c, teeStream[1], fileMetaData);
 };
 
 export const uploadFileR2 = async (c: AllContext, file: File, userId: UserIdType) => {
