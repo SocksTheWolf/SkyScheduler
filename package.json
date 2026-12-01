@@ -85,7 +85,7 @@
   },
   "devDependencies": {
     "@types/minify": "^9.1.4",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
     "minify": "^15.3.1",
@@ -112,6 +112,9 @@
     },
     "eslint": {
       "cross-spawn": "^7.1.2"
+    },
+    "@atproto/api": {
+      "zod": "^4.6.7"
     }
   },
   "optionalDependencies": {
