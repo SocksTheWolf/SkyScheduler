@@ -37,6 +37,8 @@ export default defineConfig([
       // probably need to configure this better, but a lot of wrangler/env injections need to use array access
       // usually during builds or tsx
       "@typescript-eslint/dot-notation": "warn",
+      // this seems to just be generally bad at detecting
+      "@typescript-eslint/no-unsafe-class-instance-assignment": "off",
     },
   },
   // ESLint for website JS
