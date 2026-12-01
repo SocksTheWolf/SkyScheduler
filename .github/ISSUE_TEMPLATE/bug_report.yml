@@ -54,5 +54,4 @@ body:
       description: |
         If possible, please do the following:
         1. Right click and inspect the page.
-        2. Go to the Console section and in the Filter Bar type `agenticalert`.
-        3. Please screenshot/copy any warnings (yellow) or errors (red) that appear.
+        2. Go to the Console section and copy any yellow or red messages
