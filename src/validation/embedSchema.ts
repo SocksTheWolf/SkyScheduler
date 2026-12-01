@@ -43,7 +43,7 @@ export const LinkEmbedSchema = z.object({
       return false;
     }
   }, {
-    message: "the link to embed failed to parse, is it accessible?",
+    error: "the link to embed failed to parse, is it accessible?",
     path: ["content"]
   }),
   type: z.literal(EmbedDataType.WebLink),
