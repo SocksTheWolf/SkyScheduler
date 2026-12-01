@@ -65,8 +65,8 @@
     "types": "generates wrangler types"
   },
   "dependencies": {
-    "@atproto/api": "^0.29.6",
-    "@atproto/xrpc": "^0.8.16",
+    "@atproto/api": "^0.32.2",
+    "@atproto/xrpc": "^0.8.20",
     "@hono/standard-validator": "^0.4.1",
     "better-auth": "^1.7.7",
     "date-fns": "^4.4.0",
