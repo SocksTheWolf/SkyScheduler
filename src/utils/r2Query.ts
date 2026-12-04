@@ -147,7 +147,7 @@ const uploadImageToR2 = async (c: AllContext, file: File, userId: string) => {
     if (c.env.IMAGE_SETTINGS.enabled && c.env.IMAGE_SETTINGS.steps !== undefined) {
       // Randomly generated id to be used during the resize process
       const resizeFilename = uuidv4();
-      const resizeBucketPush = await c.env.R2RESIZE.put(resizeFilename, await file.bytes(), {
+      const resizeBucketPush = await c.env.R2RESIZE.put(resizeFilename, file, {
         customMetadata: { user: userId },
         httpMetadata: { contentType: file.type },
       });
