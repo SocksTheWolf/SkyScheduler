@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import isEmpty from "just-is-empty";
+import { FileObject } from "../classes/fileObject";
 import type { Post } from "../classes/post";
 import { CAN_EDIT_REPOST_RULES } from "../config";
 import { PostOOBSwapOption } from "../enums";
@@ -28,7 +29,6 @@ import {
 import { isAltEditableType, isUUIDValid } from "../utils/helpers";
 import { requestDeleteFromR2, uploadFileR2 } from "../utils/r2Query";
 import { handlePostNowTask } from "../utils/scheduler";
-import { FileUploadSchema } from "../validation/fileUploadSchema";
 import { FileDeleteSchema } from "../validation/mediaSchema";
 import { EditSchema } from "../validation/postSchema";
 
@@ -37,13 +37,17 @@ post.use(sessionMiddleware);
 
 // Create media upload
 post.post("/upload", authMiddleware, maintainMiddleware, async (c) => {
-  const validation = await c.req.parseBody().then((body) => FileUploadSchema.safeParse(body));
-  if (!validation.success) {
-    return c.json({ success: false, error: validation.error.toString() }, 400);
+  let fileData;
+  try {
+    fileData = new FileObject(c.req.raw);
+    const resp = await fileData.process();
+    if (!resp.success) {
+      return c.json(resp, 400);
+    }
+  } catch (ex) {
+    return c.json({success: false, error: String(ex)}, 400);
   }
-
-  const { file } = validation.data;
-  const fileUploadResponse = await uploadFileR2(c, file as File, c.get("userId"));
+  const fileUploadResponse = await uploadFileR2(c, fileData, c.get("userId"));
   if (!fileUploadResponse.success)
     return c.json(fileUploadResponse, 400);
   else

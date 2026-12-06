@@ -1,6 +1,7 @@
 import { imageDimensionsFromStream } from "image-dimensions";
 import truncate from "just-truncate";
 import { v4 as uuidv4 } from "uuid";
+import type { FileObject } from "../classes/fileObject";
 import { ImageResizeResult } from "../enums";
 import {
   BSKY_GIF_MIME_TYPES,
@@ -8,13 +9,9 @@ import {
   BSKY_IMG_SIZE_LIMIT,
   BSKY_IMG_SIZE_LIMIT_IN_MB,
   BSKY_VIDEO_MIME_TYPES,
-  CF_IMAGES_MAX_DIMENSION,
   GIF_UPLOAD_ALLOWED,
   MAX_IMAGE_WIDTH,
-  MB_TO_BYTES,
-  MP4_VIDEO_BYTES,
-  MP4_VIDEO_HEADER_BUFFER_SIZE,
-  MP4_VIDEO_OFFSET_BYTES
+  MB_TO_BYTES
 } from "../limits";
 import type { AllContext, EmbedData, R2BucketObject, UserIdType } from "../types";
 import { addFileListing, deleteFileListings, isMediaOwnedByUser } from "./db/file";
@@ -113,30 +110,20 @@ const rawUploadToR2 = async (c: AllContext, buffer: ArrayBuffer | ReadableStream
   }
 };
 
-const uploadImageToR2 = async (c: AllContext, file: File, userId: string) => {
+const uploadImageToR2 = async (c: AllContext, file: FileObject, userId: string) => {
   const originalName = file.name;
-  // We need to double check this image for various size information.
-  const imageMetaData = await imageDimensionsFromStream(file.stream() as ReadableStream<Uint8Array>);
-  if (imageMetaData === undefined) {
-    return { success: false, error: "image data could not be processed" };
-  }
-
-  // if the image is over the cf image transforms, then return an error.
-  if (imageMetaData.width > CF_IMAGES_MAX_DIMENSION || imageMetaData.height > CF_IMAGES_MAX_DIMENSION) {
-    return { success: false, error: "image dimensions are too large to autosize. make sure your files fit the limits." };
-  }
 
   // our process data once handled.
   const fileProcessData = {
     qualityLevel: 100,
     type: file.type,
     size: file.size,
-    width: imageMetaData.width,
-    height: imageMetaData.height,
+    width: file.width ?? 0,
+    height: file.height ?? 0,
   };
 
   // The file we'll eventually upload to R2 (this object will change based on compression/resizes)
-  let fileToProcess: ArrayBuffer | ReadableStream | null = null;
+  let fileToProcess: ArrayBuffer | ReadableStream | FileObject | null = null;
 
   if (file.size > BSKY_IMG_SIZE_LIMIT) {
     // reset, we'll get this later.
@@ -147,7 +134,7 @@ const uploadImageToR2 = async (c: AllContext, file: File, userId: string) => {
     if (c.env.IMAGE_SETTINGS.enabled && c.env.IMAGE_SETTINGS.steps !== undefined) {
       // Randomly generated id to be used during the resize process
       const resizeFilename = uuidv4();
-      const resizeBucketPush = await c.env.R2RESIZE.put(resizeFilename, file, {
+      const resizeBucketPush = await c.env.R2RESIZE.put(resizeFilename, file.file, {
         customMetadata: { user: userId },
         httpMetadata: { contentType: file.type },
       });
@@ -255,79 +242,22 @@ const uploadImageToR2 = async (c: AllContext, file: File, userId: string) => {
     height: fileProcessData.height > 0 ? fileProcessData.height : undefined,
   };
 
-  fileToProcess ??= await file.arrayBuffer();
+  fileToProcess ??= file.file;
   return rawUploadToR2(c, fileToProcess, fileMetaData);
 };
 
-const checkVideoBytes = async (stream: ReadableStream<Uint8Array>): Promise<boolean> => {
-  let totalLength = 0;
-  const holdingArrays: Uint8Array[] = [];
-  // pull some chunks
-  for await (const chunk of stream.values({ preventCancel: true })) {
-    totalLength += chunk.length;
-    holdingArrays.push(chunk);
-    // we'll probably get this on the first chunk tbh.
-    if (totalLength >= MP4_VIDEO_HEADER_BUFFER_SIZE) {
-      break;
-    }
-  }
-
-  // prevent too small of buffers
-  if (totalLength < MP4_VIDEO_HEADER_BUFFER_SIZE) {
-    return false;
-  }
-
-  // now that we have all the chunks we need, dump into a single array
-  const buffer = new Uint8Array(totalLength);
-  for (let i = 0; i < holdingArrays.length; ++i) {
-    if (i == 0) {
-      buffer.set(holdingArrays[0]);
-      continue;
-    }
-    buffer.set(holdingArrays[i], holdingArrays[i-1].length);
-  }
-
-  // now check to see if this is an mp4
-  for (const file_header_bytes of MP4_VIDEO_BYTES) {
-    const headerLength = file_header_bytes.length;
-    for (let i = 0; i < headerLength; ++i) {
-      if (buffer[MP4_VIDEO_OFFSET_BYTES + i] !== file_header_bytes[i]) {
-        break;
-      }
-      // if we are on the last byte, we can say that we matched
-      if (i == headerLength - 1) {
-        //console.debug(`matched with ${file_header_bytes[i]}`);
-        return true;
-      }
-    }
-  }
-  return false;
-};
-
-const uploadVideoToR2 = async (c: AllContext, file: File, userId: string) => {
+const uploadVideoToR2 = async (c: AllContext, file: FileObject, userId: string) => {
   const fileMetaData: FileMetaData = { name: file.name, size: file.size, type: file.type, user: userId };
-  const teeStream: ReadableStream<Uint8Array>[] = file.stream().tee();
-  // Check to see this isn't a quicktime file in disguise
-  if (!(await checkVideoBytes(teeStream[0]))) {
-    try {
-      await teeStream[0].cancel();
-      await teeStream[1].cancel();
-    } catch (_ex) {
-      // nothing, I don't really care about what happens else here, we're exiting.
-    }
-    return { success: false, error: "detected non-h.264 mp4 video format" };
-  }
-  return rawUploadToR2(c, teeStream[1], fileMetaData);
+  return rawUploadToR2(c, file.file, fileMetaData);
 };
 
-export const uploadFileR2 = async (c: AllContext, file: File, userId: UserIdType) => {
-  const fileType: string = file.type.toLowerCase();
+export const uploadFileR2 = async (c: AllContext, file: FileObject, userId: UserIdType) => {
   if (userId !== null) {
-    if (BSKY_IMG_MIME_TYPES.includes(fileType)) {
+    if (BSKY_IMG_MIME_TYPES.includes(file.type)) {
       return uploadImageToR2(c, file, userId);
-    } else if (BSKY_VIDEO_MIME_TYPES.includes(fileType)) {
+    } else if (BSKY_VIDEO_MIME_TYPES.includes(file.type)) {
       return uploadVideoToR2(c, file, userId);
-    } else if (GIF_UPLOAD_ALLOWED && BSKY_GIF_MIME_TYPES.includes(fileType)) {
+    } else if (GIF_UPLOAD_ALLOWED && BSKY_GIF_MIME_TYPES.includes(file.type)) {
       // TODO: modify this in the future to transform the image to a webm
       // then push to uploadVideo
       return uploadVideoToR2(c, file, userId);

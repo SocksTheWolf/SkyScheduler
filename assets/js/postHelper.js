@@ -336,6 +336,11 @@ fileDropzone.on("uploadprogress", function(file, progress, bytesSent) {
   }
 });
 
+fileDropzone.on("sending", function(file, xhr, _formData) {
+  xhr.setRequestHeader("Uploaded-Name", file.name);
+  xhr.setRequestHeader("Uploaded-Size", file.size);
+});
+
 fileDropzone.on("maxfilesexceeded", () => {
   pushToast("The maximum amount of files for this post has been reached!", false);
 });
