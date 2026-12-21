@@ -13,9 +13,14 @@ interface TurnstileRequestData {
 // Middleware that handles turnstile verification.
 export async function verifyTurnstile(c: BaseContext, next: NextMiddleware) {
   if (useCFTurnstile(c)) {
-    const reqData = await c.req.json<TurnstileRequestData>();
+    let token: string | undefined;
     const userIP: string | undefined = c.req.header("CF-Connecting-IP");
-    const token: string | undefined = reqData["cf-turnstile-response"];
+    try {
+      const reqData = await c.req.json<TurnstileRequestData>();
+      token = reqData["cf-turnstile-response"];
+    } catch (_err) {
+      return c.json({ ok: false, msg: "invalid data was provided" }, 400);
+    }
 
     if (isEmpty(token) || token === undefined) {
       return c.json({ ok: false, msg: "captcha information is missing!" }, 400);
