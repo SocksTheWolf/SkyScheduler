@@ -70,7 +70,7 @@
     "@hono/standard-validator": "^0.4.1",
     "better-auth": "^1.7.7",
     "date-fns": "^4.4.0",
-    "hono": "^4.13.24",
+    "hono": "^4.13.28",
     "image-dimensions": "^2.6.0",
     "just-flatten-it": "^5.2.0",
     "just-is-empty": "^3.4.1",
@@ -92,7 +92,7 @@
     "prettier": "3.9.6",
     "smol-toml": "^1.9.1",
     "typed-htmx": "^0.3.1",
-    "wrangler": "^4.172.1"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "@actions/github": {
@@ -114,10 +114,10 @@
   "optionalDependencies": {
     "@eslint/js": "^10.0.1",
     "@hono/eslint-config": "^2.1.1",
-    "eslint": "^10.16.0",
-    "globals": "^17.15.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "jiti": "^2.7.0",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.77.0"
   },
   "allowScripts": {
     "workerd@*": true,
