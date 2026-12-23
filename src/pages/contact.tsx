@@ -39,7 +39,7 @@ export default function Contact(props: BaseElementProps) {
             </div>
             <div class="form-group">
               <label for="message" class="form-label">Message</label>
-              <textarea class="form-textarea" rows={5} id="message" name="message" minlength={20} maxlength={5000}
+              <textarea class="form-textarea" rows={5} id="message" name="message" minlength={50} maxlength={5000}
                 placeholder="Your message" required></textarea>
             </div>
             <small class="form-group">
