@@ -21,6 +21,9 @@ export const APP_HOSTNAME_INFO: AppHostnameConfig = {
 // things like password resets and be a general point of contact.
 export const SERVICE_ACCOUNT: string = "skyscheduler.work";
 export const BSKY_ACCOUNT_LINK: string = `https://bsky.app/profile/${SERVICE_ACCOUNT}`;
+// Set this to false to redirect /contact to BSKY_ACCOUNT_LINK
+// Set to true to let /contact be a rendered page
+export const USES_CONTACT_PAGE: boolean = true;
 // The atproto did for the /.well-known/ path. Leave blank for no injection.
 // This should reflect the did for your service account.
 export const ATPROTO_DID: string = "did:plc:ecfcvvlqmadysyik3thlbs3c";

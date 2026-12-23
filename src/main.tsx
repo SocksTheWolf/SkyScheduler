@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { every } from "hono/combine";
 import { csrf } from "hono/csrf";
 import { disableSSG } from "hono/ssg";
-import { SITE_URL } from "./appInfo";
+import { SITE_URL, USES_CONTACT_PAGE } from "./appInfo";
 import { processAuthRoute } from "./auth";
 import { ScheduledContext } from "./classes/context";
 import { account } from "./endpoints/account";
@@ -20,12 +20,14 @@ import { redirectLoginIfLogout } from "./middleware/redirectLogin";
 import { secureHeadersMiddleware } from "./middleware/secureHeaders";
 import { sessionMiddleware } from "./middleware/session";
 import { ssgGenMiddleware, ssgServe } from "./middleware/ssg";
+import Contact from "./pages/contact";
 import Dashboard from "./pages/dashboard";
 import ForgotPassword from "./pages/forgot";
 import Homepage from "./pages/index";
 import Login from "./pages/login";
 import PrivacyPolicy from "./pages/privacy";
 import ResetPassword from "./pages/reset";
+import SentMail from "./pages/sent";
 import Signup from "./pages/signup";
 import TermsOfService from "./pages/tos";
 import type { HonoBase, QueueTaskData } from "./types";
@@ -50,6 +52,10 @@ app.get("/privacy", ssgServePublic, (c) => c.html(<PrivacyPolicy ctx={c} />));
 app.get("/login", ssgServePublic, (c) => c.html(<Login ctx={c} />));
 app.get("/signup", ssgServePublic, (c) => c.html(<Signup ctx={c} />));
 app.get("/forgot", ssgServePublic, (c) => c.html(<ForgotPassword ctx={c} />));
+if (USES_CONTACT_PAGE) {
+  app.get("/contact", ssgServePublic, (c) => c.html(<Contact ctx={c} />));
+  app.get("/sent", ssgServePublic, (c) => c.html(<SentMail ctx={c} />));
+}
 app.get("/funding", cachePublicMiddleware, disableSSG(), (c) => c.html(<FundingProgress ctx={c} />));
 
 ///// Application Routes /////

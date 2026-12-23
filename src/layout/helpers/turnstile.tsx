@@ -8,13 +8,18 @@ export function TurnstileCaptchaPreloads(ctx: AllContext): PreloadRules[] | unde
   return undefined;
 }
 
-export function TurnstileCaptcha(props: BaseElementProps) {
+interface TurnstileCaptchaProps extends BaseElementProps {
+  siteKey?: string;
+}
+
+export function TurnstileCaptcha(props: TurnstileCaptchaProps) {
+  const key = props.siteKey ?? props.ctx!.env.TURNSTILE_PUBLIC_KEY;
   return (<>
     {useCFTurnstile(props.ctx) ? (
       <label>
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer nonce={props.ctx!.get("secureHeadersNonce")}></script>
         Captcha
-        <div class="cf-turnstile" data-theme="dark" data-sitekey={props.ctx!.env.TURNSTILE_PUBLIC_KEY}></div>
+        <div class="cf-turnstile" data-theme="dark" data-sitekey={key}></div>
       </label>
     ) : ''}
   </>);
