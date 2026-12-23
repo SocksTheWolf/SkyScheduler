@@ -1,8 +1,9 @@
 import unique from "just-unique";
-import { minify } from "minify";
+import { transform as css } from "lightningcss";
+import { minify as terser } from "terser";
 import { existsSync, statSync } from "node:fs";
 import { glob, mkdir, writeFile } from "node:fs/promises";
-import { minifyOptions } from "../configs/minifyOptions";
+import { cssMinifyOptions, jsMinifyOptions } from "../configs/minifyOptions";
 import { debug, error, lineBreak, log, warn } from "./console";
 import { generateLintRules } from "./lint";
 import { runCommandAsync } from "./subCommand";
@@ -170,8 +171,8 @@ export async function buildRunner(options: BuildRunnerOptions) {
             lineBreak();
             log(`Minifying ${rule.output}...\n`);
             // @ts-ignore - the types are invalid for the options object, this can be verified by looking at the minify code.
-            const data: string = (rule.output.includes(".js")) ? await minify.js(output, minifyOptions) : await minify.css(output);
-            await writeFile(rule.output, data);
+            const {code} = (rule.output.includes(".js")) ? await terser(output, jsMinifyOptions) : css({code: Buffer.from(output), ...cssMinifyOptions});
+            await writeFile(rule.output, code as string);
           } catch (err: unknown) {
             error(`${command} - Got error: ` + String(err));
           }

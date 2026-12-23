@@ -24,7 +24,6 @@ updates:
           - "globals"
           - "jiti"
           - "typed-htmx"
-          - "@types/*"
       app:
         patterns:
           - "date-fns"
@@ -39,7 +38,8 @@ updates:
       dev:
         patterns:
           - "smol-toml"
-          - "minify"
+          - "terser"
+          - "lightningcss"
       auth:
         patterns:
           - "better-auth"
@@ -52,9 +52,6 @@ updates:
       # A github action updates these for us
       - dependency-name: "wrangler"
       - dependency-name: "hono"
-      # Ignore all of minify
-      - dependency-name: "@types/minify"
-      - dependency-name: "minify"
       # Always get patch and minor versions of node types
       - dependency-name: "@types/node"
         update-types:
