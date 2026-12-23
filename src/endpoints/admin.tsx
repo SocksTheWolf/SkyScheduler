@@ -4,7 +4,7 @@ import { sessionMiddleware } from "../middleware/session";
 import type { HonoBase } from "../types";
 import { getAllAbandonedMedia } from "../utils/db/file";
 import { runMaintenanceUpdates, updateSetDIDForAllUsers } from "../utils/db/maintain";
-import { cleanupAbandonedFiles, cleanUpPostsTask, schedulePostTask } from "../utils/scheduler";
+import { cleanupAbandonedFiles, cleanUpPostsTask, scheduleAllContentTasks } from "../utils/scheduler";
 
 export const admin = new Hono<HonoBase>();
 admin.use(sessionMiddleware);
@@ -12,7 +12,7 @@ admin.use(authAdminOnlyMiddleware);
 
 // Admin Maintenance Cleanup
 admin.get("/cron", async (c) => {
-  await schedulePostTask(c);
+  await scheduleAllContentTasks(c, true);
   return c.text("ran");
 });
 

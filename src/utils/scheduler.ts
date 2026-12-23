@@ -91,9 +91,9 @@ export const handleRepostTask = async (c: AllContext, postData: Repost, agent: A
 
 // This will run both the scheduled post task and the schedule repost task.
 // default behavior.
-export const scheduleAllContentTasks = async (c: AllContext) => {
+export const scheduleAllContentTasks = async (c: AllContext, skipCadanceCheck: boolean=false) => {
   const agency: AgentMap = new AgentMap(c.env.TASK_SETTINGS);
-  if (POSTING_TIME_INTERVAL != REPOSTING_TIME_INTERVAL) {
+  if (POSTING_TIME_INTERVAL != REPOSTING_TIME_INTERVAL && !skipCadanceCheck) {
     // If you are going to have different cadances, it's recommended you do not use this function
     // but instead swap over to calling schedulePostTask/scheduleRepostTask individually in the
     // handleSchedule function in this file

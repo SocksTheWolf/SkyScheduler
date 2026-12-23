@@ -66,6 +66,7 @@ export enum TimeIntervalSettings {
   QuarterHour = 15,
   TenMinutes = 10,
   FiveMinutes = 5,
+  EveryMinute = 1
 }
 
 export enum ScriptInclusionLevel {
