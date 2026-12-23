@@ -10,5 +10,5 @@ After the initial reply to your report, the security team will keep you informed
 
 Report security bugs in third-party dependencies to the person or team maintaining the module, the list of what we use can be found in the `README.md` file. 
 
-You can also report a vulnerability through [this contact form](https://socksthewolf.com/contact) and mentioning it's related to this repository in your message.
+You can also report a vulnerability through [this contact form](https://skyscheduler.work/contact).
 Do not send private information directly through this form.
