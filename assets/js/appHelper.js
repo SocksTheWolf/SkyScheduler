@@ -313,7 +313,9 @@ function getNextAvailPostingTime(forRepost=false) {
   const settingsCheck = forRepost ? REPOSTING_TIME_INTERVAL : POSTING_TIME_INTERVAL;
   if (settingsCheck == 60)
     curDate.setHours(curDate.getHours() + 1);
-  return localTimeChange(curDate);
+  else
+    curDate.setMinutes(curDate.getMinutes() + settingsCheck);
+  return localTimeChange(curDate, forRepost);
 }
 
 function setNextAvailMinPostingTime(el, forRepost=false) {

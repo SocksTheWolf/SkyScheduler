@@ -61,6 +61,8 @@ export function explainTimeInterval(input: TimeIntervalSettings, usePlural: bool
     case TimeIntervalSettings.TenMinutes:
     case TimeIntervalSettings.FiveMinutes:
       return `${input} minute${usePlural ? 's' : ''}`;
+    case TimeIntervalSettings.EveryMinute:
+      return `every minute`;
   }
 }
 

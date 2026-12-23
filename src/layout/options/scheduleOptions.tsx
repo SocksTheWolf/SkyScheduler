@@ -34,7 +34,8 @@ export default function ScheduleOptions(props: ScheduleOptionsProps) {
       {postNowHTML}
       <footer>
         <small>
-          <i>You can schedule {props.type}s up to {FUZZY_MAX_FUTURE_DATE} years in the future, at a cadence of every {postingScheduleStr}. Time is rounded down to the nearest {postingScheduleStr}.</i>
+          <i>You can schedule {props.type}s up to {FUZZY_MAX_FUTURE_DATE} years in the future, at a cadence of every {postingScheduleStr}. 
+            Time is rounded down to the nearest valid {postingScheduleStr}.</i>
         </small>
       </footer>
     </article>
