@@ -1,5 +1,6 @@
 import type { Post } from "../../classes/post";
 import type { BaseElementProps } from "../../types";
+import { isDateAfterNow } from "../../utils/time";
 import {
   AddPostToThreadButton, AddRepostsButton,
   DeletePostButton, EditPostButton
@@ -18,6 +19,8 @@ export default function PostDataHeader(props: PostDataHeaderOptions) {
   const canBeEdited: boolean = !props.posted && !content.isRepost;
   const canBeDeleted: boolean = (!props.posted || content.isRepost) ?? false;
   const canAddReposts: boolean = content.canAddMoreRepostRules();
+  const isScheduled: boolean = (!props.posted ||
+    (content.isARepost && isDateAfterNow(content.scheduledDate)));
 
   // show the header if any of the above cases is true
   const canSeeHeader = canBeEdited || canBeDeleted || canAddReposts;
@@ -26,7 +29,7 @@ export default function PostDataHeader(props: PostDataHeaderOptions) {
     data-root={content.rootPost ?? content.uuid}
     data-parent={content.isChildPost ? content.parentPost : undefined}
     data-repost={content.isRepost ? true : undefined}
-    data-scheduled={!props.posted || undefined}
+    data-scheduled={isScheduled || undefined}
     hidden={canSeeHeader ? undefined : true}>
     <RepostStatusIcon isRepost={content.isRepost} />
     {canBeEdited ? <EditPostButton id={content.uuid} /> : null}

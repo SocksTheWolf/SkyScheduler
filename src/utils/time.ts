@@ -16,6 +16,12 @@ export function isDateValid(given: Date, shape: TimeShape): DateValidCheck {
   return DateValidCheck.Ok;
 }
 
+export function isDateAfterNow(given: Date|string|undefined) {
+  if (given === undefined)
+    return false;
+  return isAfter(given, new Date());
+}
+
 export function floorCurrentTime(shape: TimeShape = TimeShape.Post): Date {
   return floorGivenTime(new Date(), shape);
 }
