@@ -65,8 +65,8 @@
     "types": "generates wrangler types"
   },
   "dependencies": {
-    "@atproto/api": "^0.33.3",
-    "@atproto/xrpc": "^0.8.23",
+    "@atproto/api": "^0.34.0",
+    "@atproto/xrpc": "^0.9.0",
     "better-auth": "^1.7.31",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.4",
