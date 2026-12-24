@@ -22,7 +22,7 @@ export async function generateLintRules(commands: BuildRule[]) {
         ...${JSON.stringify(thirdPartyDependencies)}
         }`;
 
-      const format = await prettier.format(lineWrite, { parser: "typescript"});
+      const format = await prettier.format(lineWrite, { parser: "typescript" });
       await writeFile(lintRuleOutputFile, format);
       debug(`Wrote lint objects to ${lintRuleOutputFile}`);
     }
