@@ -163,7 +163,7 @@ TURNSTILE_PUBLIC_KEY="0x4AAAAAABkTE_9TV_bUnLGK"
 
 # If we should use cf image transforms &
 # how much of a quality percentage should we try and the public location of the resize bucket.
-IMAGE_SETTINGS={enabled=true, steps=[95, 85, 75], bucket_url="https://resize.skyscheduler.work/"}
+IMAGE_SETTINGS={enabled=true, steps=[95, 85, 80, 75], bucket_url="https://resize.skyscheduler.work/"}
 
 # queue handling, pushing information.
 QUEUE_SETTINGS = {enabled=true, postNowEnabled=false, delay_val=100, max_retries=3, post_queues=[

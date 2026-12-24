@@ -181,7 +181,8 @@ const uploadImageToR2 = async (c: AllContext, file: FileObject, userId: string) 
               // split the streams so we can read the response body more than once
               const streams = response.body!.tee();
               fileToProcess = streams[0];
-              // attempt to pull the image dimensions
+              // attempt to pull the image dimensions (these will likely be unchanged tbh, we no longer shrink files)
+              // TODO: Consider shrinking files again?
               const optimizedData = await imageDimensionsFromStream(streams[1] as ReadableStream<Uint8Array>);
               fileProcessData.width = optimizedData?.width ?? 0;
               fileProcessData.height = optimizedData?.height ?? 0;
