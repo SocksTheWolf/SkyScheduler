@@ -25,6 +25,8 @@ export const posts = sqliteTable('posts', {
   threadOrder: integer('threadOrder').default(-1),
   // mentions cache
   mentionsCache: text('mentionsCache', {mode: 'json'}).notNull().$type<MentionCache[]>().default(sql`'[]'`),
+  // Tags information
+  tags: text('tags', {mode: 'json'}).notNull().$type<string[]>().default(sql`'[]'`),
   // bsky content labels
   contentLabel: text('contentLabel', {mode: 'text'}).$type<PostLabel>().default(PostLabel.None).notNull(),
   // metadata timestamps

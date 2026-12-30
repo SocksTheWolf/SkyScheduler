@@ -260,6 +260,13 @@
       "when": 1788633468791,
       "tag": "0036_strange_manta",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "6",
+      "when": 1798605810945,
+      "tag": "0037_romantic_power_pack",
+      "breakpoints": true
     }
   ]
 }

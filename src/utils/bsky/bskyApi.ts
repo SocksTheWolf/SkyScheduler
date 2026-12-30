@@ -112,6 +112,7 @@ const makePostRaw = async (c: AllContext, content: Post, agent: AtProtoAgent): P
       $type: "app.bsky.feed.post",
       text: rt.text,
       facets: removeOrResolveInvalidFacets(postData.content, rt.facets, postData.mentionsCache),
+      tags: postData.tags ?? [],
       createdAt: new Date().toISOString(),
     };
     if (postData.contentLabel !== PostLabel.None) {

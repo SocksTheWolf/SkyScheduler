@@ -8,12 +8,14 @@ import {
   BSKY_VIDEO_LENGTH_LIMIT, BSKY_VIDEO_MIME_TYPES,
   GIF_UPLOAD_ALLOWED,
   MAX_ALT_TEXT, MAX_FILES_PER_POST,
-  MAX_GIF_LENGTH_LIMIT, MAX_LENGTH, MAX_THUMBNAIL_SIZE,
+  MAX_GIF_LENGTH_LIMIT, MAX_LENGTH, MAX_POST_TAGS,
+  MAX_TAG_LENGTH,
+  MAX_THUMBNAIL_SIZE,
   R2_FILE_SIZE_LIMIT
 } from "../limits";
 import { didCaptureRegex, domainRegexCheck, postRecordURI } from "../validation/regexCases";
 
-export const CONST_SCRIPT_VERSION: number = 20;
+export const CONST_SCRIPT_VERSION: number = 21;
 
 export const constScriptStr: string = `/js/consts.js?v=${CONST_SCRIPT_VERSION}`;
 export function makeConstScript(): string {
@@ -43,6 +45,8 @@ const MIN_CHAR_AUTO_COMPLETE_NAMES=${BSKY_NAME_TYPE_AHEAD_CHARS};
 const FILE_DROP_MAX_SIZE=${R2_FILE_SIZE_LIMIT};
 const FILE_DROP_MAX_THUMB_SIZE=${MAX_THUMBNAIL_SIZE};
 const FILE_DROP_MAX_FILES=${MAX_FILES_PER_POST};
+const MAX_POST_TAGS=${MAX_POST_TAGS};
+const MAX_TAG_LENGTH=${MAX_TAG_LENGTH};
 /* Regexes */
 const ATPROTO_RECORD_REGEX=${postRecordURI};
 const DOMAIN_REGEX=${domainRegexCheck};

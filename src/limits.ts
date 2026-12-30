@@ -114,6 +114,10 @@ export const BSKY_MIN_USERNAME_LENGTH: number = 4;
 export const BSKY_MAX_USERNAME_LENGTH: number = 256; // since these are domains, they should be about 256
 export const BSKY_MAX_APP_PASSWORD_LENGTH: number = 20;
 
+// BSky Tag limits
+export const MAX_POST_TAGS: number = 8;
+export const MAX_TAG_LENGTH: number = 64;
+
 // max amount of videos per post
 export const MAX_VIDEOS_PER_POST: number = 1;
 // max number of images per post

@@ -13,6 +13,7 @@ interface DBPost {
   content: string;
   embedContent?: EmbedData[];
   mentionsCache?: MentionCache[];
+  tags?: string[];
   contentLabel: PostLabel;
   userId: string;
   cid?: string | null;
@@ -49,6 +50,8 @@ export class Post implements BaseContent {
   repostInfo?: RepostInfo[];
   scheduledDate?: string;
   repostCount?: number;
+  // tag data
+  tags?: string[];
   // atproto data
   cid: string;
   uri: string;
@@ -67,6 +70,9 @@ export class Post implements BaseContent {
     this.content = data.content;
     this.postNow = data.postNow ?? false;
     this.threadOrder = data.threadOrder ?? -1;
+
+    if (has(data, "tags"))
+      this.tags = data.tags;
 
     if (has(data, "repostCount"))
       this.repostCount = data.repostCount!;

@@ -15,6 +15,7 @@ import {
 import { FileContentSchema } from "./mediaSchema";
 import { RepostDataSchema } from "./repostDataSchema";
 import { AltTextSchema, ScheduledDateSchema } from "./sharedSchemas";
+import { TagsSchema } from "./tagsSchema";
 
 const TextContent = z.object({
   content: z.string().trim()
@@ -27,6 +28,7 @@ const TextContent = z.object({
 // Schema for post creation
 export const PostSchema = z.object({
   ...TextContent.shape,
+  ...TagsSchema.shape,
   embeds: z.discriminatedUnion("type", [
     ImageEmbedSchema,
     LinkEmbedSchema,
@@ -203,6 +205,7 @@ export const PostSchema = z.object({
 
 export const EditSchema = z.object({
   ...TextContent.shape,
+  ...TagsSchema.shape,
   altEdits: z.object({
     ...FileContentSchema.shape,
     ...AltTextSchema.shape

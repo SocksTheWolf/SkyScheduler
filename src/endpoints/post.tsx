@@ -136,7 +136,7 @@ post.post("/edit/:id", authMiddlewareHTML, maintainMiddlewareHTML, async (c) => 
     return c.html(<b class="btn-error">New post had invalid data</b>, 403);
   }
 
-  const { content, altEdits } = validation.data;
+  const { content, altEdits, tags } = validation.data;
   const originalPost = await getPostByIdWithReposts(c, id);
   // get the original data for the post so that we can just inline edit it via a push
   if (originalPost === null) {
@@ -182,7 +182,7 @@ post.post("/edit/:id", authMiddlewareHTML, maintainMiddlewareHTML, async (c) => 
     }
   }
   const newMentionsCache = await getMentionsFromContent(content, originalPost.mentionsCache);
-  const payload: EditPostChanges = { content: content, mentionsCache: newMentionsCache };
+  const payload: EditPostChanges = { content: content, tags: tags, mentionsCache: newMentionsCache };
   // push edited embedContent.
   if (hasEmbedEdits)
     payload.embedContent = originalPost.embedContent;

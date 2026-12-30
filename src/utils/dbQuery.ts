@@ -183,7 +183,7 @@ export const createPost = async (c: AllContext, body: unknown): Promise<CreatePo
     return { ok: false, msg: validation.error.toString() };
   }
 
-  const { content, scheduledDate, embeds, contentLabel, makePostNow, repostData, rootPost, parentPost } = validation.data;
+  const { content, tags, scheduledDate, embeds, contentLabel, makePostNow, repostData, rootPost, parentPost } = validation.data;
   const scheduleDate = floorGivenTime((makePostNow) ? new Date() : new Date(scheduledDate), TimeShape.Post);
 
   // Check if account is in violation
@@ -286,6 +286,7 @@ export const createPost = async (c: AllContext, body: unknown): Promise<CreatePo
       scheduledDate: (!isThreadedPost) ? scheduleDate : new Date(rootPostData!.scheduledDate!),
       rootPost: rootPostID,
       parentPost: parentPostID,
+      tags: tags ?? [],
       mentionsCache: mentions,
       repostInfo: (!isThreadedPost && repostInfo !== undefined) ? [repostInfo] : [],
       threadOrder: (!isThreadedPost) ? undefined : parentPostOrder,

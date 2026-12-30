@@ -170,6 +170,7 @@ export interface AccountUpdatePayload {
 }
 export interface EditPostChanges {
   content: string;
+  tags?: string[];
   embedContent?: EmbedData[];
   mentionsCache?: MentionCache[];
 }
