@@ -329,6 +329,26 @@ function setSelectDisable(nodeBase, disable) {
     (el) => setElementDisabled(el, disable));
 }
 
+function setTimeIntervalModifier(controlElement, classFilters, override=undefined) {
+  const keys = ["Enter", " "];
+  const timeOptions = document.getElementById(controlElement);
+  if (timeOptions) {
+    addClickKeyboardListener(timeOptions, (e) => {
+      const enable = e.target.checked;
+      document.querySelectorAll(`${classFilters.map(itm => `.repostScheduleSimple ${itm}`).join(",")}`).forEach((el) => {
+        if (override !== undefined) {
+          override(e.target, el);
+          return;
+        }
+        if (enable)
+          el.classList.add("hidden");
+        else
+          el.classList.remove("hidden");
+      });
+    }, keys, false);
+  }
+}
+
 function setupDashboard() {
   const keys = ["Enter", " "];
   document.querySelectorAll(".autoRepostBox").forEach(el => {
@@ -344,10 +364,17 @@ function setupDashboard() {
   const scrollBtn = document.querySelector(".scrollBtn");
   if (scrollBtn != null) {
     addClickKeyboardListener(scrollBtn, (e) => {
-      e.preventDefault();
       scrollContentTop();
     });
   }
+
+  // time filterer
+  setTimeIntervalModifier("filterNoneOptions", ["*"], (target, el) => {
+    if (target.checked)
+      el.classList.remove("hidden");
+  });
+  setTimeIntervalModifier("filterHourAndHalfOptions", [".subhalfhour"]);
+  setTimeIntervalModifier("filterHourOptions", [".halfhour", ".subhalfhour"]);
 
   // find the post time scheduler object
   document.querySelectorAll(".scheduledDateBlock").forEach(el => {

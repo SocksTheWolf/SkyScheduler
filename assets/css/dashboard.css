@@ -267,6 +267,14 @@ textarea {
   }
 }
 
+.timeFiltersTitle {
+  margin-right: 10px;
+}
+
+.filterRepostTimeOptBox {
+  margin-left: 2rem !important;
+}
+
 #repostDataPopover {
   max-width: 90%;
   max-height: 80%;
