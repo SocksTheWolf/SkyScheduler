@@ -26,7 +26,7 @@ export const MAX_FUTURE_DATE_VALUE: number = 2.2;
 export const MAX_POSTED_LENGTH: number = 50;
 
 // how long we should hold onto a posted post that has no additional updates (no reposts, etc)
-export const MAX_HOLD_DAYS_BEFORE_PURGE: number = 7;
+export const MAX_HOLD_DAYS_BEFORE_PURGE: number = 21;
 
 /** Account settings **/
 /* ------------------ */
