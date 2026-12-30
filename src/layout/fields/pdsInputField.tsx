@@ -5,7 +5,7 @@ interface PDSInputFieldProps extends BaseElementProps {
   swap: boolean;
 };
 
-// only used in settings and in /account/pds to give the user a more customized experience
+// only used in settings and in /account/data to give the user a more customized experience
 // this also allows us to SSG the dashboard if we want to.
 export default function PDSInputField(props: PDSInputFieldProps) {
   const pdsValue: string = props.pds ?? "";
