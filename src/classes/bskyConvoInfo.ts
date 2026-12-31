@@ -7,7 +7,7 @@ export class BSkyConvoInfo {
   hasLastMessage: boolean;
   constructor(convo: ChatBskyConvoDefs.ConvoView) {
     this.id = convo.id;
-    this.isRequest = (convo.status === "request") || false;
+    this.isRequest = (convo.status === "request");
     this.hasLastMessage = convo.lastMessage !== undefined;
     this.unreadCount = convo.unreadCount;
   }

@@ -31,9 +31,12 @@ export default defineConfig([
       "@typescript-eslint/no-unsafe-assignment": "off",
       // necessary for valid, uuidValid, has, isEmpty, etc
       "@typescript-eslint/no-non-null-assertion": "off",
-      "@typescript-eslint/no-unnecessary-condition": "error",
+      // turn off these conditions, because we use undefined to make attributes dynamically be removed
+      "@typescript-eslint/no-unnecessary-condition": "off",
       // ts ignore annoyances
       "@typescript-eslint/ban-ts-comment": "off",
+      // ignore inferred types
+      "@typescript-eslint/no-unnecessary-type-annotations": "off",
       // probably need to configure this better, but a lot of wrangler/env injections need to use array access
       // usually during builds or tsx
       "@typescript-eslint/dot-notation": "warn",

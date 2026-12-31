@@ -170,7 +170,7 @@ account.get("/data", authMiddlewareHTML, async (c) => {
   if (username === null) {
     return c.text("", 403);
   }
-  return c.html(<>{username || ""}
+  return c.html(<>{username}
     <PDSInputField swap={true} pds={pds} />
     <code id="settingsPDS" hx-swap-oob="outerHTML">{pds}</code>
   </>, 200);
