@@ -4,6 +4,7 @@ export const thirdPartyDependencies = {
   Dropzone: false,
   Toastify: false,
   Tribute: false,
+  Input2Tags: false,
   Countable: false,
   has: false,
   turnstile: false,

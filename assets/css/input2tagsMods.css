@@ -1,0 +1,5 @@
+.tagsList li {
+  list-style: none !important;
+  background: var(--pico-form-element-background-color);
+  color: unset;
+}
