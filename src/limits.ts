@@ -167,7 +167,6 @@ export const MP4_VIDEO_HEADER_BUFFER_SIZE = MP4_VIDEO_HEADER_SIZE + MP4_VIDEO_OF
 export const BSKY_GIF_MIME_TYPES: string[] = ["image/gif"];
 
 // Used for human readable display
-// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
 export const BSKY_VIDEO_FILES_STR: string = ((GIF_UPLOAD_ALLOWED) ?
   [...BSKY_VIDEO_FILE_EXTS, "animated gif"] : BSKY_VIDEO_FILE_EXTS).join(", ");
 

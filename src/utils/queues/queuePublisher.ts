@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import isEmpty from "just-is-empty";
 import random from "just-random";
 import get from "just-safe-get";

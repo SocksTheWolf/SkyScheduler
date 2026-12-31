@@ -74,7 +74,6 @@ export async function buildRunner(options: BuildRunnerOptions) {
     debug(`Checking "${trigger.name}" for matches via ${trigger.match.join(",")}`);
     let compareAgainst: number;
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (buildAll) {
       addBuildCommands(trigger);
       continue;
