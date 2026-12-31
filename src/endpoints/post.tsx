@@ -194,6 +194,7 @@ post.post("/edit/:id", authMiddlewareHTML, maintainMiddlewareHTML, async (c) => 
 
   if (await updatePostForUser(c, id, payload)) {
     originalPost.content = content;
+    originalPost.tags = newTags;
     c.header("HX-Trigger-After-Settle", `{"scrollListToPost": "${id}"}`);
     c.header("HX-Trigger-After-Swap", "postUpdatedNotice, updateTimestamps, sidebarButtons, scrollTop");
     return c.html(<PostHTML post={originalPost} oobSwap={PostOOBSwapOption.Full} />);

@@ -118,6 +118,9 @@ export class Post implements BaseContent {
   hasEmbeds(): boolean {
     return this.embedContent !== undefined && this.embedContent.length > 0;
   }
+  hasTags(): boolean {
+    return this.tags !== undefined && this.tags.length > 0;
+  }
   get isThread() {
     return this.threadOrder >= 0;
   }
