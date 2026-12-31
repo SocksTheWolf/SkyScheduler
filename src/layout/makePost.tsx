@@ -43,7 +43,7 @@ export function PostCreation(props: BaseElementProps) {
             <section id="section-weblink">
               <article>
                 <header><label for="urlCard">Link Embed</label></header>
-                <input type="text" id="urlCard" placeholder="https://" value="" />
+                <input type="text" id="urlCard" placeholder="https://" value="" spellcheck={false} />
                 <small>Add a social embed card for a link to your post. This link will not count against the {MAX_LENGTH} character limit.<br />
                 Thumbnails may get automatically resized down to fit 1280x720.</small>
                 <footer><div class="indent-10"><small><b>NOTE</b>: File uploads will <b>always supersede</b> any link embeds.</small></div></footer>
@@ -58,7 +58,7 @@ export function PostCreation(props: BaseElementProps) {
             <section>
               <article>
                 <header><label for="recordBox">Link to existing post, feed or list</label></header>
-                <input id="recordBox" placeholder="https://" title="Must be a link to a ATProto based record" />
+                <input id="recordBox" placeholder="https://" title="Must be a link to a ATProto based record" spellcheck={false} />
                 <small>Posts <u>must be quotable</u> and all record types must be resolvable (exist) upon the scheduled time. If it does not exist, it will not be attached to your post.</small>
               </article>
             </section>
