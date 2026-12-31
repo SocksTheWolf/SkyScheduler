@@ -1,6 +1,7 @@
 import { POSTING_TIME_INTERVAL } from "../config";
 import { MAX_LENGTH } from "../limits";
 import type { BaseElementProps } from "../types";
+import TagsInputField from "./fields/tagsField";
 import UploadInfo from "./helpers/uploadInfo";
 import ContentLabelOptions from "./options/contentLabelOptions";
 import RepostOptions from "./options/repostOptions";
@@ -22,6 +23,10 @@ export function PostCreation(props: BaseElementProps) {
               <textarea id="content" rows={8} placeholder="Post Content" required aria-labelledby="post-content-label"></textarea>
               <label id="post-content-label" for="content">Post Content</label>
               <small class="smallLabel">Character Count: <span id="count">0/{MAX_LENGTH}</span></small>
+            </section>
+            <hr />
+            <section role="tags">
+              <TagsInputField id="tags" showLabel={true} />
             </section>
           </article>
 

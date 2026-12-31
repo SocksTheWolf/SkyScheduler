@@ -37,9 +37,11 @@ const dashboardDefaultPreloads: PreloadRules[] = [
   { type: "style", href: "/dep/dropzone.min.css" },
   { type: "style", href: "/dep/event-calendar.min.css"},
   { type: "style", href: "/dep/tribute.min.css" },
-  { type: "style", href: dependModsStyleStr },
   { type: "script", href: "/dep/tribute.min.js" },
-  { href: "/dep/event-calendar.min.js", type: "script" }
+  { type: "script", href: "/dep/event-calendar.min.js" },
+  { type: "style", href: "/dep/input2tags.min.css" },
+  { type: "script", href: "/dep/input2tags.min.js" },
+  { type: "style", href: dependModsStyleStr },
 ];
 
 export function getScriptsForInteractivity(interactiveLevel?: ScriptInclusionLevel): PreloadRules[] {

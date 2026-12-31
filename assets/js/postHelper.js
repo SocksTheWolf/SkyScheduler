@@ -31,6 +31,8 @@ function setFileData(fileName, data) {
   --waitingFiles;
 }
 
+const tagInput = buildTagEditor(document.getElementById("tags"));
+
 let fileDropzone = new Dropzone("#fileUploads", {
   url: "/post/upload",
   autoProcessQueue: true,
@@ -82,6 +84,9 @@ document.addEventListener("resetPost", () => {
   document.getElementById('urlCard').value = "";
   recordUrlBox.value = "";
   resetCounter("count");
+
+  // reset tags
+  tagInput.setTags([]);
 
   // Remove all data in the dropzone as well
   fileDropzone.removeAllFiles();
@@ -379,6 +384,7 @@ postForm.addEventListener('submit', async (e) => {
       repostData: undefined,
       rootPost: undefined,
       parentPost: undefined,
+      tags: tagInput.getTags() ?? []
     };
 
     // Add repost data if we should be making reposts
@@ -536,6 +542,9 @@ document.addEventListener("editPost", function(event) {
   const editField = document.getElementById(`edit-${postid}`);
   const editForm = document.getElementById(`editPost-${postid}`);
   const cancelButton = editForm.querySelector(".cancelEditButton");
+  const editTagList = editForm.querySelector(".editPostTagList");
+  const editTagInput = editForm.querySelector(".editPostTagInput");
+  const editTagHidden = editForm.querySelector(".editPostTagHidden");
 
   addCounter(`edit-${postid}`, `editCount-${postid}`, MAX_LENGTH);
   tributeToElement(editField);
@@ -562,6 +571,11 @@ document.addEventListener("editPost", function(event) {
   });
 
   addKeyboardListener(cancelButton, () => cancelButton.click());
+
+  // Tag editing
+  if (editTagList && editTagInput && editTagHidden) {
+    buildTagEditor(editTagInput, editTagList, editTagHidden);
+  }
 
   editField.selectionStart = editField.value.length;
   editField.focus();

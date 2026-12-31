@@ -19,6 +19,7 @@ export default function PostDataFooter(props: PostDataFooterOptions) {
     <span hidden={hasPosted}>Scheduled for</span>:
     &nbsp;<span class="contentPostDate timestamp" repost={content.isRepost ? true : undefined}>{raw(content.scheduledDate!)}</span>
     {content.hasEmbeds() ? ` | Embeds: ${content.embedContent!.length}` : null}
+    {content.hasTags() ? raw(` | Tags: <small>${content.tags!.join(", ")}</small>`) : null}
     <RepostCountElement id={content.uuid} count={content.repostCount} repostInfo={content.repostInfo} />
   </small></footer>);
 };
