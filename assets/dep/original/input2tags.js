@@ -8,7 +8,7 @@
  * By Filipe Laborde (fil@rezox.com), 29-Dec-2025
  *
  * Inspired by https://github.com/rk4bir/simple-tags-input - (c) 2022 Raihan Kabir
- * Modded by Socks
+ * Modded by Socks https://github.com/SocksTheWolf/SkyScheduler/commit/3735f7a87d14631c0180197c938db4ff840babda
  *
  * MIT License: Use as you wish along with the risks of using this.
  *
