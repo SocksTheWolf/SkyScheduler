@@ -146,7 +146,7 @@ class Input2Tags {
         // Enter/Comma -> add tag
         const shouldAdd =
             e.key === 'Enter' ||
-            (!this.opts.allowSpaces && e.key === ',') ||
+            (!this.opts.allowSpaces && (e.key === ',' || e.key === ' ')) ||
             (this.opts.allowSpaces && e.key === ' ' && value.includes(','));
 
         if (shouldAdd && value) {
