@@ -181,8 +181,13 @@ post.post("/edit/:id", authMiddlewareHTML, maintainMiddlewareHTML, async (c) => 
       }
     }
   }
+  // If the user deleted all their tags, remove them.
+  let newTags = tags;
+  if (!isEmpty(originalPost.tags) && isEmpty(tags)) {
+    newTags = [];
+  }
   const newMentionsCache = await getMentionsFromContent(content, originalPost.mentionsCache);
-  const payload: EditPostChanges = { content: content, tags: tags, mentionsCache: newMentionsCache };
+  const payload: EditPostChanges = { content: content, tags: newTags, mentionsCache: newMentionsCache };
   // push edited embedContent.
   if (hasEmbedEdits)
     payload.embedContent = originalPost.embedContent;
