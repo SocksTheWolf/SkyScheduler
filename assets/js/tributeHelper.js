@@ -2,7 +2,7 @@
 function tributeToElement(el) {
   const mentionTribute = new Tribute({
     menuItemTemplate: function(item) {
-      const avatarStr = item.original.avatar !== undefined ? `<img src="${item.original.avatar}">` : "";
+      const avatarStr = item.original.avatar !== undefined ? `<img src="${item.original.avatar}" crossorigin>` : "";
       return `${avatarStr}<span><code>${item.original.displayName}</code><br /> <small>@${item.original.handle}</small></span>`;
     },
     values: async function(text, cb) {
