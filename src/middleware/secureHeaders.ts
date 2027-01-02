@@ -9,6 +9,7 @@ export async function secureHeadersMiddleware(c: BaseContext, next: NextMiddlewa
     referrerPolicy: "strict-origin-when-cross-origin",
     xXssProtection: false,
     removePoweredBy: true,
+    crossOriginEmbedderPolicy: "credentialless",
     crossOriginOpenerPolicy: "same-origin",
     strictTransportSecurity: "max-age=31536000; includeSubDomains; preload",
     xFrameOptions: "DENY",
